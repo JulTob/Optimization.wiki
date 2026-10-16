@@ -86,5 +86,5 @@ plt.gca().set_aspect('equal', adjustable='box')
 plt.show()
 ```
 
-<img width="743" height="705" alt="image" src="https://github.com/user-attachments/assets/d425a301-9972-4e0b-83b6-ad96a4fa06da" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/d425a301-9972-4e0b-83b6-ad96a4fa06da" />
 

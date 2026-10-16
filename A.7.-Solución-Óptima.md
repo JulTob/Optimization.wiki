@@ -113,7 +113,7 @@ plt.axvline(0, color='gray', linewidth=0.5)
 plt.legend()
 plt.show()
 ```
-<img width="853" height="551" alt="image" src="https://github.com/user-attachments/assets/d49376c2-3e45-4037-b6d6-5c64fa6b877c" />
+<img width="853"  alt="image" src="https://github.com/user-attachments/assets/d49376c2-3e45-4037-b6d6-5c64fa6b877c" />
 
 
 

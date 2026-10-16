@@ -58,6 +58,9 @@ Estas variables, que a menudo agrupamos en un vector $\mathbf{x}$, representan *
 
 ¿Cómo se eligen? No se 'inventan' al azar. Se *identifican* como los elementos fundamentales que definen las opciones. Si un factor influye en tu objetivo y puedes modificarlo, es una candidata a variable de decisión. Si no puedes modificarlo, o no afecta a tu objetivo, entonces es una constante o un factor externo. Es crucial que sean magnitudes que *puedes* manipular.
 
-Cada variable $x_i$ tiene un dominio $X_i$, es decir, el rango de valores que puede tomar. A veces es simplemente $\mathbb{R}$ (cualquier número real), otras veces son números enteros (no puedes fabricar media silla), o quizás solo valores positivos (no puedes producir cantidades negativas). Así, el conjunto de todas tus decisiones posibles es un vector $\mathbf{x} \in \mathbb{X}$, donde $\mathbb{X}$ es el producto cartesiano de los dominios individuales de cada variable.
+Cada variable $x_i$ tiene un dominio $X_i$, es decir, el rango de valores que puede tomar. A veces es simplemente $ℝ$ (cualquier número real), otras veces son números enteros (no puedes fabricar media silla), o quizás solo valores positivos (no puedes producir cantidades negativas). Así, el conjunto de todas tus decisiones posibles es un vector $\mathbf{x} \in 𝕏$, donde $𝕏$ es el producto cartesiano de los dominios individuales de cada variable.
 
 Simple, ¿verdad? Son solo los botones que puedes pulsar para operar tu sistema.
+
+---
+

@@ -235,3 +235,69 @@ class Constraint:
         )
         return f"{lhs} {self.sense} {self.value}"
 ```
+
+```py
+class OptimizationProblem:
+    def __init__(self, variables, constraints, objective):
+        self.variables = variables
+        self.constraints = constraints
+        self.objective = objective
+
+    def evaluate_objective(self):
+        values = [v.value for v in self.variables]
+        return self.objective.evaluate(values)
+
+    def is_feasible(self):
+        return all(c.is_satisfied() for c in self.constraints)
+
+    def __repr__(self):
+        return (
+            f"OptimizationProblem(\n"
+            f"  Variables: {[str(v) for v in self.variables]},\n"
+            f"  Objective: {self.objective},\n"
+            f"  Constraints: {[str(c) for c in self.constraints]}\n)"
+        )
+```
+
+```py
+class Objective:
+    def __init__(self, function, sense="min"):
+        self.function = function
+        self.sense = sense
+
+    def evaluate(self, x):
+        return self.function(x)
+
+    def __repr__(self):
+        return f"Objective(sense={self.sense})"
+```
+
+```py
+x1 = Variable("x1", lower=0, upper=5)
+x2 = Variable("x2", lower=0, upper=4)
+x1.value, x2.value = 2, 3
+
+obj = Objective(lambda x: 3*x[0] + 2*x[1], sense="max")
+z = 3*x1 + 2*x2
+
+print(f"Objective: {z}")
+
+c1 = Constraint([1, 2], [x1, x2], "<=", 8)
+c2 = Constraint([3, 1], [x1, x2], ">=", 4)
+
+prob = OptimizationProblem([x1, x2], [c1, c2], obj)
+
+print(prob)
+print("Objective value:", prob.evaluate_objective())
+print("Feasible?", prob.is_feasible())
+```
+> ```txt
+> Objective: ((3 * x1) + (2 * x2)) ∈ [0, 23] = 12
+> OptimizationProblem(
+>   Variables: ['x1 ∈ [0, 5] = 2', 'x2 ∈ [0, 4] = 3'],
+>   Objective: Objective(sense=max),
+>   Constraints: ['1·x1 + 2·x2 <= 8', '3·x1 + 1·x2 >= 4']
+> )
+> Objective value: 12
+> Feasible? True
+> ```

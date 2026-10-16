@@ -51,4 +51,4 @@ plt.show()
 
 ```
 
-<img width="679" height="629" alt="image" src="https://github.com/user-attachments/assets/d3737956-d9c7-4e67-afe6-7cafdcad9842" />
+<img width="600"  alt="image" src="https://github.com/user-attachments/assets/d3737956-d9c7-4e67-afe6-7cafdcad9842" />

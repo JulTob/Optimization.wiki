@@ -581,13 +581,111 @@ So you’ll want three components:
 
 
 ```py
-x = Variable("x", 2)
-y = Variable("y", 3)
-z = Variable("z")
-z.link(lambda a, b: a + b, x, y)
+# Test creating Variable objects
 
-print(z.value)  # 5
-x.set(10)
-print(z.value)  # 13 — updates automatically!
+# Valid variable creation
+x1 = Variable("x1", lower=0, upper=10)
+print(f"Created variable: {x1}")
+
+x2 = Variable("x2", lower=-5)
+print(f"Created variable: {x2}")
+
+x3 = Variable("x3", upper=100)
+print(f"Created variable: {x3}")
+
+x4 = Variable("x4") # Default bounds (0 to infinity)
+print(f"Created variable: {x4}")
+
+# Attempt to create a variable with invalid bounds (should raise ValueError)
+try:
+    invalid_var = Variable("invalid_x", lower=10, upper=5)
+    print(f"Unexpectedly created variable: {invalid_var}")
+except ValueError as e:
+    print(f"Successfully caught expected error: {e}")
+
+# Test accessing attributes
+print(f"x1 name: {x1.name}, lower bound: {x1.lower}, upper bound: {x1.upper}")
+```
+> ```txt
+> Created variable: x1 ∈ [0, 10]
+> Created variable: x2 ∈ [-5, inf]
+> Created variable: x3 ∈ [0, 100]
+> Created variable: x4 ∈ [0, inf]
+> Successfully caught expected error: Lower bound (10) cannot be greater than upper bound (5) for variable 'invalid_x'
+> x1 name: x1, lower bound: 0, upper bound: 10
+> ```
+
+---
+
+```txt
+# Test overloaded operators for Variable objects
+
+# Create some Variable instances
+x = Variable("x", lower=1, upper=5)
+y = Variable("y", lower=2, upper=10)
+
+print(f"Original variable x: {x}")
+print(f"Original variable y: {y}")
+print("-" * 20)
+
+# Test negation
+neg_x = -x
+print(f"Negation of x (-x): {neg_x}")
+print("-" * 20)
+
+# Test addition
+sum_xy = x + y
+print(f"Addition x + y: {sum_xy}")
+
+sum_x_const = x + 5
+print(f"Addition x + 5: {sum_x_const}")
+
+sum_const_y = 10 + y
+print(f"Addition 10 + y: {sum_const_y}")
+print("-" * 20)
+
+# Test multiplication
+mul_x_const = 2 * x
+print(f"Multiplication 2 * x: {mul_x_const}")
+
+mul_const_y = y * 3
+print(f"Multiplication y * 3: {mul_const_y}")
+
+mul_x_y = x * y
+print(f"Multiplication xy: {mul_x_y}")
+
+print("-" * 20)
+le_x_y = x <= y
+print(f"x <= y: {le_x_y}")
+ge_x_y = x >= y
+print(f"x >= y: {ge_x_y}")
+
+and_x_y = x & y
+print(f"x & y: {and_x_y}")
+
+or_x_y = x | y
+print(f"x | y: {or_x_y}")
+
 ```
 
+> ```txt
+> Original variable x: x ∈ [1, 5]
+> Original variable y: y ∈ [2, 10]
+> --------------------
+> Negation of x (-x): -x ∈ [-5, -1]
+> --------------------
+> Addition x + y: (x + y) ∈ [3, 15]
+> Addition x + 5: (x + 5) ∈ [6, 10]
+> Addition 10 + y: (y + 10) ∈ [12, 20]
+> --------------------
+> Multiplication 2 * x: (2 * x) ∈ [2, 10]
+> Multiplication y * 3: (3 * y) ∈ [6, 30]
+> Multiplication xy: (x * y) ∈ [2, 50]
+> --------------------
+> x <= y: (x <= y) ∈ [0, 5]
+> x >= y: (x >= y) ∈ [2, inf]
+> x & y: (x ∩ y) ∈ [2, 5]
+> x | y: (x ∪ y) ∈ [1, 10]
+> ```
+
+---

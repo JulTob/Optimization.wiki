@@ -146,6 +146,6 @@ Para esta función, encontrar los puntos críticos igualando el gradiente a cero
 
 ```
 
-<img width="641" height="662" alt="image" src="https://github.com/user-attachments/assets/73e8c227-0a08-4740-a03e-82de04639fc4" />
+<img width="641"  alt="image" src="https://github.com/user-attachments/assets/73e8c227-0a08-4740-a03e-82de04639fc4" />
 
-<img width="714" height="628" alt="image" src="https://github.com/user-attachments/assets/5dcd6237-6c03-449a-938b-ba9a7e3ee7f5" />
+<img width="714"  alt="image" src="https://github.com/user-attachments/assets/5dcd6237-6c03-449a-938b-ba9a7e3ee7f5" />

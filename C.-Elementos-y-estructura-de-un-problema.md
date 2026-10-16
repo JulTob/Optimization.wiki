@@ -689,3 +689,27 @@ print(f"x | y: {or_x_y}")
 > ```
 
 ---
+```py
+x1 = Variable("x1", lower=0)
+x2 = Variable("x2", lower=0)
+
+print(f"a1: {1*x1 + 2*x2 <= 8}")
+print(f"a2: {3*x1 + 1*x2 >= 4}")
+
+x1.value = 2
+x2.value = 3
+
+c1 = Constraint([1, 2], [x1, x2], "<=", 8)
+c2 = Constraint([3, 1], [x1, x2], ">=", 4)
+
+print(c1)
+    # → 1·x1 + 2·x2 <= 8
+print("Satisfied:", c1.is_satisfied())
+    # True, since 1*2 + 2*3 = 8
+```
+> ```txt
+> a1: (((1 * x1) + (2 * x2)) <= 8) ∈ [0, 8]
+> a2: (((3 * x1) + (1 * x2)) >= 4) ∈ [4, inf]
+> 1·x1 + 2·x2 <= 8
+> Satisfied: True
+> ```

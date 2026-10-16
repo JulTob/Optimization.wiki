@@ -1,3 +1,22 @@
+> `Run All` as many times as needed to fix an error in downloading libraries. It will eventually work, but the download process is heavy.
+```python
+# Ejecutar una vez por sesión (Colab)
+# (1) Paquetes del sistema para Cairo/Pango + toolchain
+!sudo apt-get update -y
+!sudo apt-get install -y \
+  build-essential pkg-config ninja-build \
+  libcairo2-dev libpango1.0-dev libglib2.0-dev libharfbuzz-dev \
+  ffmpeg
+```
+```python
+%pip install -U pip wheel
+%pip install -U manim manimpango pycairo
+%pip install -U pulp cvxpy
+%load_ext manim
+```
+
+----
+
 ```python
 
 def Analyze(f,x):

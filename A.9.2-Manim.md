@@ -10,8 +10,10 @@ class Hello(Scene):
 ```python
 %%manim -v WARNING -qm --renderer=cairo Hello
 ```
+<img alt="image" src="https://github.com/user-attachments/assets/5ade88c3-8e79-4c40-b91d-db94c97c1103" />
+
 ```python
 !sudo apt-get install -y texlive-latex-extra texlive-fonts-extra texlive-pictures texlive-science texlive-latex-recommended
 ```
 
-<img width="432" height="243" alt="image" src="https://github.com/user-attachments/assets/5ade88c3-8e79-4c40-b91d-db94c97c1103" />
+

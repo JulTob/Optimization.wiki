@@ -183,3 +183,55 @@ class Variable:
         return self.upper - self.lower
 
 ```
+
+```py
+from typing import List, Union
+
+class Constraint:
+    def __init__(
+            self,
+            coefficients: List[float],
+            variables: List['Variable'],
+            sense: str = "<=",
+            value: float = 0.0,
+            name: str = None
+            ):
+        if len(coefficients) != len(variables):
+            raise ValueError("Number of coefficients must match number of variables.")
+
+        # Contract-style checks
+        if sense not in {"<=", ">=", "=="}:
+            raise ValueError(f"Invalid constraint sense '{sense}'. Must be one of <=, >=, ==.")
+
+        self.coefficients = coefficients
+        self.variables = variables
+        self.sense = sense
+        self.value = value
+        self.name = name or f"C_{id(self)}"
+
+    def evaluate(self):
+        """Compute the numeric value of the LHS if variables have assigned values."""
+        total = 0
+        for coef, var in zip(self.coefficients, self.variables):
+            if var.value is None:
+                raise ValueError(f"Variable '{var.name}' has no value assigned.")
+            total += coef * var.value
+        return total
+
+    def is_satisfied(self):
+        """Check if the constraint is satisfied given variable values."""
+        delta = 1e-9
+        val = self.evaluate()
+        if self.sense == "<=":
+            return val <= self.value + delta
+        if self.sense == ">=":
+            return val >= self.value - delta
+        if self.sense == "==":
+            return abs(val - self.value) < delta
+
+    def __repr__(self):
+        lhs = " + ".join(
+            f"{coef}·{var.name}" for coef, var in zip(self.coefficients, self.variables)
+        )
+        return f"{lhs} {self.sense} {self.value}"
+```

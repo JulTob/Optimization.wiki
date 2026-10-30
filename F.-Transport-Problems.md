@@ -27,6 +27,7 @@ flowchart LR
     B -->|"cost 1 per unit"| Y
 ```
 
+
 Each arrow means that a shipment **can** use that route; the label is its *unit cost*, not an already chosen quantity.
 
 ## ⚜️ 2. Conservation comes before optimization
@@ -104,9 +105,20 @@ $$
 The cost *decreases* as $(t)$ increases. The largest allowed value is $(t=2)$, so our optimum is
 
 $$
-\boxed{x^*=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad C(x^*)=11.}
+\boxed{x^*=
+\begin{pmatrix} 
+2 & 1 \\ 
+0 & 2 \end{pmatrix},\qquad C(x^＊)=11.}
 $$
 
+```mermaid
+sankey
+
+A,X,2
+A,Y,1
+B,X,0
+B,Y,2
+``````
 Read the rows as factories A and B, and the columns as towns X and Y. A ships 2 units to X and 1 to Y; B ships its 2 units to Y. Row totals are $((3,2))$, column totals are $((2,3))$, and the cost is $(2\cdot2+1\cdot5+2\cdot1=11)$.
 
 **Why is this useful?** We did not have to guess four shipments separately. Conservation reduced the problem to one free decision, and the objective told us which feasible value to choose.

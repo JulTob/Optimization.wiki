@@ -175,16 +175,20 @@ $$
 
 we obtain the discrete squared **2-Wasserstein distance**:
 
-$$
-W_2(p,q)^2 =
-\min_{\gamma\ge0}
-\left\{\sum_{i,j}M_{ij}\gamma_{ij}:
-\sum_j\gamma_{ij}=p_i,\ \sum_i\gamma_{ij}=q_j\right\}.
-$$
+```math
+\begin{aligned}
+W_2(p,q)^2
+&= \min_{\gamma \ge 0}
+\sum_{i,j} M_{ij}\gamma_{ij}\\
+\text{subject to}\quad
+&\sum_j \gamma_{ij}=p_i \quad \forall i,\\
+&\sum_i \gamma_{ij}=q_j \quad \forall j.
+\end{aligned}
 
+```
 Notice the distinction: the optimization produces $(W_2^2)$; to report $(W_2)$ itself, we take the square root. The support points and the meaning of distance matter; a generic shipping-cost matrix does not automatically define a Wasserstein metric.
 
-A **Wasserstein barycenter** asks a further question: *which distribution $(r)$ has the smallest combined transport distance to several given distributions?* In a discrete grid-restricted model, we optimize both the shared distribution $(r)$ and the transport plans leading to it. This is the bridge to the former Practice 2 notebook.
+A **Wasserstein barycenter** asks a further question: _which distribution_ $(r)$ _has the smallest combined transport distance to several given distributions?_ In a discrete grid-restricted model, we optimize both the shared distribution $(r)$ and the transport plans leading to it. This is the bridge to the former Practice 2 notebook.
 
 ## 💡 8. Where the basic model changes
 
